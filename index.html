@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaffa Group — Luxury Custom Home Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --charcoal: #1a1a1a;
+      --dark-gray: #2a2a2a;
+      --mid-gray: #6b6b6b;
+      --light-gray: #b0b0b0;
+      --off-white: #f5f4f2;
+      --white: #ffffff;
+      --gold: #c9a96e;
+      --gold-light: #d4ba85;
+      --gold-dark: #b8944f;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--charcoal);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── LOADER ── */
+    .loader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: var(--black);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-inner {
+      text-align: center;
+    }
+    .loader-logo {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      color: var(--white);
+      letter-spacing: 0.15em;
+      opacity: 0;
+      animation: loaderFadeIn 1s ease forwards;
+    }
+    .loader-line {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 1.2rem auto 0;
+      transform: scaleX(0);
+      animation: loaderLine 1.2s ease 0.4s forwards;
+    }
+    @keyframes loaderFadeIn { to { opacity: 1; } }
+    @keyframes loaderLine { to { transform: scaleX(1); } }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      padding: 1.8rem 3.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    header.scrolled {
+      padding: 1rem 3.5rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    header.scrolled .header-logo { color: var(--black); }
+    header.scrolled .nav-link { color: var(--mid-gray); }
+    header.scrolled .nav-link:hover { color: var(--black); }
+    header.scrolled .nav-cta { background: var(--black); color: var(--white); }
+
+    .header-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.4s ease;
+    }
+    .header-nav { display: flex; align-items: center; gap: 2.8rem; }
+    .nav-link {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover { color: var(--white); }
+    .nav-link:hover::after { width: 100%; }
+    header.scrolled .nav-link:hover::after { background: var(--black); }
+
+    .nav-cta {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.6rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      text-decoration: none;
+      transition: all 0.4s ease;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    /* ── HAMBURGER (MOBILE) ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1100;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 1.5px;
+      background: var(--white);
+      transition: all 0.4s ease;
+    }
+    header.scrolled .hamburger span { background: var(--black); }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav {
+      position: fixed; inset: 0; z-index: 1050;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2rem;
+      opacity: 0; visibility: hidden;
+      transition: all 0.5s ease;
+    }
+    .mobile-nav.open { opacity: 1; visibility: visible; }
+    .mobile-nav a {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease, color 0.3s ease;
+    }
+    .mobile-nav.open a {
+      opacity: 1; transform: translateY(0);
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.02) 40%, rgba(0,0,0,0.55) 100%),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=85') center/cover no-repeat;
+      transform: scale(1.08);
+      transition: transform 0.1s linear;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 3.5rem 5rem;
+      max-width: 800px;
+    }
+    .hero-tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      opacity: 0; transform: translateY(30px);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 1.6rem;
+      opacity: 0; transform: translateY(40px);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      margin-bottom: 2.4rem;
+      opacity: 0; transform: translateY(40px);
+    }
+    .hero-actions {
+      display: flex; gap: 1.2rem; align-items: center;
+      flex-wrap: wrap;
+      opacity: 0; transform: translateY(40px);
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 1rem 2.2rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.4s ease;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-primary svg { width: 14px; height: 14px; transition: transform 0.3s ease; }
+    .btn-primary:hover svg { transform: translateX(4px); }
+    .btn-ghost {
+      padding: 1rem 2.2rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.4s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem; right: 3.5rem; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.6); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ── SECTION UTILITY ── */
+    .section { padding: 7rem 3.5rem; }
+    .section-dark { background: var(--charcoal); color: var(--white); }
+    .section-off { background: var(--off-white); }
+
+    .section-tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .section-subtitle {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--mid-gray);
+      max-width: 540px;
+    }
+    .section-dark .section-subtitle { color: var(--light-gray); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── INTRO BAND ── */
+    .intro-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .intro-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--mid-gray);
+      margin-bottom: 1.4rem;
+    }
+    .intro-text .gold-line {
+      width: 40px; height: 2px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .intro-image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .intro-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intro-image:hover img { transform: scale(1.04); }
+    .intro-image .img-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.6));
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item {
+      padding: 3rem 2.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+    }
+
+    /* ── FEATURED PROJECTS ── */
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      max-width: 1320px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 3.5rem;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      group: true;
+    }
+    .project-card .card-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+    .project-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover img { transform: scale(1.06); }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 40%, rgba(0,0,0,0.7) 100%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+    }
+    .project-card:hover .card-overlay { opacity: 1; }
+    .card-overlay h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+      transform: translateY(10px);
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .card-overlay h3 { transform: translateY(0); }
+    .card-overlay .card-meta {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      transform: translateY(10px);
+      transition: transform 0.5s ease 0.05s;
+    }
+    .project-card:hover .card-overlay .card-meta { transform: translateY(0); }
+    .card-info {
+      padding: 1.2rem 0;
+    }
+    .card-info h3 {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+    .card-info span {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+    }
+
+    .view-all-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s ease;
+    }
+    .view-all-link:hover { color: var(--gold-dark); }
+    .view-all-link svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+    .view-all-link:hover svg { transform: translateX(4px); }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .service-card {
+      padding: 2.8rem 2.2rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.5s ease;
+      position: relative;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover::before { width: 100%; }
+    .service-card:hover {
+      border-color: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.02);
+    }
+    .service-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1.6rem;
+      color: var(--gold);
+    }
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--light-gray);
+    }
+
+    /* ── PROCESS ── */
+    .process-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-top: 3.5rem;
+    }
+    .process-step {
+      position: relative;
+      padding-top: 2rem;
+    }
+    .process-step::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .step-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--gold);
+      opacity: 0.35;
+      margin-bottom: 1rem;
+    }
+    .process-step h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .process-step p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--mid-gray);
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80') center/cover no-repeat;
+    }
+    .testimonial-content {
+      position: relative; z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 7rem 3.5rem;
+    }
+    .quote-mark {
+      font-family: var(--serif);
+      font-size: 5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+    .testimonial-content blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+    .testimonial-author {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* ── COMMUNITY STRIP ── */
+    .communities-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .community-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2.5rem;
+    }
+    .community-tag {
+      padding: 0.7rem 1.6rem;
+      border: 1px solid #ddd;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .community-tag:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      background: rgba(201, 169, 110, 0.05);
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--black);
+      padding: 6rem 3.5rem;
+      text-align: center;
+    }
+    .cta-band .section-tag { color: var(--gold); }
+    .cta-band .section-title { color: var(--white); margin-bottom: 1.4rem; }
+    .cta-band .section-subtitle {
+      color: var(--light-gray);
+      margin: 0 auto 2.5rem;
+    }
+    .cta-band .btn-primary {
+      margin: 0 auto;
+    }
+
+    /* ── CONTACT FORM ── */
+    .contact-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+    }
+    .contact-info {
+      padding-top: 1rem;
+    }
+    .contact-info .gold-line {
+      width: 40px; height: 2px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .contact-info p {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--mid-gray);
+      margin-bottom: 2rem;
+    }
+    .contact-details {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+    .contact-details li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .contact-details .detail-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      min-width: 70px;
+    }
+    .contact-details .detail-value {
+      font-size: 0.9rem;
+      color: var(--charcoal);
+    }
+
+    .contact-form { }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-group { position: relative; }
+    .form-group label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 0;
+      border: none;
+      border-bottom: 1px solid #ddd;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      transition: border-color 0.3s ease;
+      outline: none;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select {
+      cursor: pointer;
+      color: var(--mid-gray);
+    }
+
+    .form-submit {
+      margin-top: 2rem;
+    }
+    .btn-submit {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 1.1rem 3rem;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    .btn-submit:hover {
+      background: var(--gold-dark);
+      color: var(--black);
+    }
+    .form-note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--light-gray);
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+    }
+    .form-success.show { display: block; }
+    .form-success .check-icon {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .form-success h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .form-success p {
+      font-size: 0.9rem;
+      color: var(--mid-gray);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      padding: 4rem 3.5rem 2rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--light-gray);
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--light-gray);
+      text-decoration: none;
+      margin-bottom: 0.7rem;
+      transition: color 0.3s ease;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom span {
+      font-size: 0.75rem;
+      color: var(--mid-gray);
+    }
+    .footer-social {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .footer-social a {
+      font-size: 0.75rem;
+      color: var(--mid-gray);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+    .footer-social a:hover { color: var(--gold); }
+
+    /* ── PARALLAX IMAGE BAND ── */
+    .parallax-band {
+      height: 50vh;
+      min-height: 380px;
+      position: relative;
+      overflow: hidden;
+    }
+    .parallax-band-bg {
+      position: absolute;
+      inset: -20% 0;
+      background: url('https://images.unsplash.com/photo-1600566753376-12c8ab7c5a38?w=1920&q=80') center/cover no-repeat;
+    }
+
+    /* ── PORTFOLIO FILTER ── */
+    .portfolio-filters {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.2rem;
+      background: none;
+      border: 1px solid #ddd;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      background: rgba(201, 169, 110, 0.06);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .section { padding: 5rem 2.5rem; }
+      header { padding: 1.5rem 2.5rem; }
+      header.scrolled { padding: 0.8rem 2.5rem; }
+      .hero-content { padding: 0 2.5rem 4rem; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 4rem 1.5rem; }
+      header { padding: 1.2rem 1.5rem; }
+      header.scrolled { padding: 0.8rem 1.5rem; }
+      .header-nav { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { padding: 0 1.5rem 3rem; }
+      .hero-scroll { display: none; }
+      .intro-band { grid-template-columns: 1fr; gap: 2.5rem; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .projects-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .projects-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .cta-band { padding: 4rem 1.5rem; }
+      .testimonial-content { padding: 5rem 1.5rem; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">JAFFA GROUP</div>
+      <div class="loader-line"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="#" class="header-logo">Jaffa Group</a>
+    <nav class="header-nav">
+      <a href="#portfolio" class="nav-link">Portfolio</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#process" class="nav-link">Process</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-cta">Start Your Build</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#process" onclick="closeMobile()">Process</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#contact" onclick="closeMobile()">Start Your Build</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Luxury Custom Homes — Park City, Utah</div>
+      <h1>Building homes that define <em>how you live</em></h1>
+      <p class="hero-desc">Jaffa Group is a premier design-build firm creating exceptional custom residences across Park City's most distinguished mountain communities.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          Start Your Build
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#portfolio" class="btn-ghost">View Portfolio</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section" id="about">
+    <div class="intro-band reveal">
+      <div class="intro-text">
+        <div class="section-tag">About the Firm</div>
+        <div class="gold-line"></div>
+        <h2 class="section-title">Architecture<br>meets artistry</h2>
+        <p>For over two decades, Jaffa Group has been shaping the landscape of luxury mountain living. We approach every project as a partnership—listening to your vision and translating it into spaces that resonate with the land, the light, and the life you want to build.</p>
+        <p>Our integrated design-build model means one team guides your project from first sketch to final walkthrough, ensuring quality, accountability, and an experience as refined as the home itself.</p>
+      </div>
+      <div class="intro-image">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Luxury mountain home interior" loading="lazy">
+        <div class="img-caption">The Alder Residence — Deer Valley</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section-dark">
+    <div class="stats-strip reveal">
+      <div class="stat-item">
+        <div class="stat-number" data-count="22">0</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="140">0</div>
+        <div class="stat-label">Homes Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="7">0</div>
+        <div class="stat-label">Mountain Communities</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="35">0</div>
+        <div class="stat-label">Design Awards</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section class="section" id="portfolio">
+    <div class="projects-header reveal">
+      <div>
+        <div class="section-tag">Featured Work</div>
+        <h2 class="section-title">Selected projects</h2>
+        <p class="section-subtitle">Each home is a singular expression of place, craft, and the people who call it home.</p>
+      </div>
+      <a href="#" class="view-all-link">
+        View All Projects
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="portfolio-filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="new">New Construction</button>
+      <button class="filter-btn" data-filter="renovation">Renovation</button>
+      <button class="filter-btn" data-filter="modern">Modern</button>
+      <button class="filter-btn" data-filter="mountain">Mountain</button>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card reveal" data-category="new modern">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=80" alt="The Summit House" loading="lazy">
+          <div class="card-overlay">
+            <h3>The Summit House</h3>
+            <span class="card-meta">Deer Valley — 8,400 sq ft</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>The Summit House</h3>
+          <span>Deer Valley · New Construction</span>
+        </div>
+      </div>
+      <div class="project-card reveal" data-category="renovation mountain">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=700&q=80" alt="Promontory Ridge" loading="lazy">
+          <div class="card-overlay">
+            <h3>Promontory Ridge</h3>
+            <span class="card-meta">Promontory — 6,200 sq ft</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>Promontory Ridge</h3>
+          <span>Promontory · Renovation</span>
+        </div>
+      </div>
+      <div class="project-card reveal" data-category="new mountain">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&q=80" alt="Meadow House" loading="lazy">
+          <div class="card-overlay">
+            <h3>Meadow House</h3>
+            <span class="card-meta">Park Meadows — 5,800 sq ft</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>Meadow House</h3>
+          <span>Park Meadows · New Construction</span>
+        </div>
+      </div>
+      <div class="project-card reveal" data-category="modern new">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80" alt="Tuhaye Modern" loading="lazy">
+          <div class="card-overlay">
+            <h3>Tuhaye Modern</h3>
+            <span class="card-meta">Tuhaye — 7,100 sq ft</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>Tuhaye Modern</h3>
+          <span>Tuhaye · Modern</span>
+        </div>
+      </div>
+      <div class="project-card reveal" data-category="mountain renovation">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80" alt="Victory Ranch Estate" loading="lazy">
+          <div class="card-overlay">
+            <h3>Victory Ranch Estate</h3>
+            <span class="card-meta">Victory Ranch — 9,200 sq ft</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>Victory Ranch Estate</h3>
+          <span>Victory Ranch · Mountain</span>
+        </div>
+      </div>
+      <div class="project-card reveal" data-category="new modern">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?w=700&q=80" alt="Old Town Retreat" loading="lazy">
+          <div class="card-overlay">
+            <h3>Old Town Retreat</h3>
+            <span class="card-meta">Old Town — 4,600 sq ft</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3>Old Town Retreat</h3>
+          <span>Old Town · New Construction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX BAND -->
+  <div class="parallax-band">
+    <div class="parallax-band-bg" id="parallaxBand"></div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section section-dark" id="services">
+    <div style="max-width: 1320px; margin: 0 auto;">
+      <div class="reveal" style="margin-bottom: 3.5rem;">
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title" style="color: var(--white);">End-to-end luxury<br>design and build</h2>
+        <p class="section-subtitle">One dedicated team from concept through completion, ensuring every detail reflects your vision.</p>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">◇</div>
+        <h3>Architectural Coordination</h3>
+        <p>We collaborate with your architect or connect you with the right partner to ensure seamless translation from plans to reality, optimizing for beauty, budget, and buildability.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">△</div>
+        <h3>Custom Construction</h3>
+        <p>Our construction management is defined by precision scheduling, transparent communication, and an uncompromising standard for material quality and craftsmanship.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">○</div>
+        <h3>Interior Design</h3>
+        <p>From finishes and fixtures to furnishing and styling, our interior team crafts cohesive environments that feel curated, comfortable, and distinctly yours.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">□</div>
+        <h3>Renovation & Restoration</h3>
+        <p>We breathe new life into existing homes with thoughtful renovations that honor original character while integrating modern performance and luxury.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⬡</div>
+        <h3>Site & Land Planning</h3>
+        <p>Understanding terrain, orientation, and microclimate ensures each home is positioned for maximum beauty, efficiency, and connection to its mountain setting.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">✧</div>
+        <h3>Project Planning</h3>
+        <p>Our pre-construction services include feasibility studies, budget modeling, and timeline mapping so you enter the build phase with full clarity and confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="process-wrapper">
+      <div class="reveal">
+        <div class="section-tag">Our Process</div>
+        <h2 class="section-title">From vision to<br>front door</h2>
+        <p class="section-subtitle">A proven three-phase approach refined over two decades of luxury home building.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="step-num">01</div>
+          <h3>Discovery & Design</h3>
+          <p>We begin with an in-depth consultation to understand your lifestyle, aesthetic preferences, and site. From there, we develop a comprehensive project scope, budget framework, and design direction that sets the foundation for everything ahead.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">02</div>
+          <h3>Build & Craft</h3>
+          <p>Construction begins with a dedicated project manager, transparent scheduling, and weekly updates. Every material is hand-selected, every joint is precision-fit, and every decision is made with your vision and long-term value in mind.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">03</div>
+          <h3>Reveal & Beyond</h3>
+          <p>We conduct a thorough walkthrough, handle all final styling, and ensure every system performs flawlessly. Our commitment extends beyond move-in with a comprehensive warranty and ongoing care program for your home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-section">
+    <div class="testimonial-bg"></div>
+    <div class="testimonial-content reveal">
+      <div class="quote-mark">"</div>
+      <blockquote>Jaffa Group didn't just build our home—they understood our family. Every detail, from the way morning light enters the kitchen to the stone we chose for the fireplace, was handled with extraordinary care and precision.</blockquote>
+      <div class="testimonial-author">Michael & Sarah Thornton — Deer Valley Residence</div>
+    </div>
+  </section>
+
+  <!-- COMMUNITIES -->
+  <section class="section">
+    <div class="communities-wrapper reveal">
+      <div class="section-tag">Where We Build</div>
+      <h2 class="section-title">Communities we serve</h2>
+      <p class="section-subtitle">Building in Park City's most coveted mountain neighborhoods.</p>
+      <div class="community-tags">
+        <a href="#" class="community-tag">Deer Valley</a>
+        <a href="#" class="community-tag">Promontory</a>
+        <a href="#" class="community-tag">Park Meadows</a>
+        <a href="#" class="community-tag">Tuhaye</a>
+        <a href="#" class="community-tag">Victory Ranch</a>
+        <a href="#" class="community-tag">Old Town</a>
+        <a href="#" class="community-tag">Summit Park</a>
+        <a href="#" class="community-tag">Empire Pass</a>
+        <a href="#" class="community-tag">The Canyons</a>
+        <a href="#" class="community-tag">Jordanelle</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="reveal">
+      <div class="section-tag">Ready to Begin?</div>
+      <h2 class="section-title">Let's build something<br>extraordinary together</h2>
+      <p class="section-subtitle">Schedule a consultation and discover how Jaffa Group can bring your vision to life in Park City's premier mountain communities.</p>
+      <a href="#contact" class="btn-primary">
+        Start Your Build
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="contact-wrapper">
+      <div class="contact-info reveal">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Start your build</h2>
+        <div class="gold-line"></div>
+        <p>Tell us about your project and we'll respond within 24 hours to schedule an introductory call. Whether you're at the dream stage or ready to break ground, we'd love to hear from you.</p>
+        <ul class="contact-details">
+          <li>
+            <span class="detail-label">Phone</span>
+            <span class="detail-value">(435) 555-0178</span>
+          </li>
+          <li>
+            <span class="detail-label">Email</span>
+            <span class="detail-value">build@jaffagroup.com</span>
+          </li>
+          <li>
+            <span class="detail-label">Office</span>
+            <span class="detail-value">Park City, Utah</span>
+          </li>
+          <li>
+            <span class="detail-label">Hours</span>
+            <span class="detail-value">Mon–Fri, 8am–6pm MT</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-form reveal" id="contactFormWrapper">
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" required>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="location">Project Location</label>
+              <select id="location">
+                <option value="" disabled selected>Select community</option>
+                <option>Deer Valley</option>
+                <option>Promontory</option>
+                <option>Park Meadows</option>
+                <option>Tuhaye</option>
+                <option>Victory Ranch</option>
+                <option>Old Town</option>
+                <option>Summit Park</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="budget">Budget Range</label>
+              <select id="budget">
+                <option value="" disabled selected>Select range</option>
+                <option>$2M – $4M</option>
+                <option>$4M – $7M</option>
+                <option>$7M – $10M</option>
+                <option>$10M+</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="timeline">Desired Timeline</label>
+              <select id="timeline">
+                <option value="" disabled selected>Select timeline</option>
+                <option>Ready now</option>
+                <option>3–6 months</option>
+                <option>6–12 months</option>
+                <option>12+ months</option>
+                <option>Just exploring</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="projectType">Project Type</label>
+              <select id="projectType">
+                <option value="" disabled selected>Select type</option>
+                <option>New Construction</option>
+                <option>Renovation</option>
+                <option>Addition</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="message">Tell Us About Your Vision</label>
+              <textarea id="message" rows="4" placeholder="Describe your dream home, inspiration, or any questions you have..."></textarea>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn-submit">
+              Submit Inquiry
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="form-note">We typically respond within 24 hours. Your information is kept strictly confidential.</p>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="check-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h3>Thank you</h3>
+          <p>Your inquiry has been received. A member of our team will be in touch within 24 hours to schedule your consultation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">Jaffa Group</span>
+        <p>Premier luxury custom home builder serving Park City, Utah and the surrounding mountain communities since 2004.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Communities</h4>
+        <a href="#">Deer Valley</a>
+        <a href="#">Promontory</a>
+        <a href="#">Park Meadows</a>
+        <a href="#">Tuhaye</a>
+        <a href="#">Victory Ranch</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">build@jaffagroup.com</a>
+        <a href="#">(435) 555-0178</a>
+        <a href="#">Park City, UT</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Jaffa Group. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">Houzz</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── LOADER ──
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        animateHero();
+      }, 1800);
+    });
+
+    // ── HERO ENTRANCE ──
+    function animateHero() {
+      const els = ['.hero-tag', '.hero h1', '.hero-desc', '.hero-actions'];
+      els.forEach((sel, i) => {
+        const el = document.querySelector(sel);
+        if (el) {
+          setTimeout(() => {
+            el.style.transition = 'all 1s cubic-bezier(0.22, 1, 0.36, 1)';
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          }, i * 200);
+        }
+      });
+    }
+
+    // ── HEADER SCROLL ──
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 80) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+      lastScroll = y;
+    }, { passive: true });
+
+    // ── HAMBURGER ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMobile() {
+      hamburger.classList.remove('active');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── PARALLAX ──
+    const heroBg = document.getElementById('heroBg');
+    const parallaxBand = document.getElementById('parallaxBand');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (heroBg) {
+        heroBg.style.transform = `scale(1.08) translateY(${y * 0.25}px)`;
+      }
+      if (parallaxBand) {
+        const rect = parallaxBand.parentElement.getBoundingClientRect();
+        const offset = rect.top * 0.2;
+        parallaxBand.style.transform = `translateY(${offset}px)`;
+      }
+    }, { passive: true });
+
+    // ── SCROLL REVEAL ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── COUNTER ANIMATION ──
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counters = entry.target.querySelectorAll('[data-count]');
+          counters.forEach(counter => {
+            const target = parseInt(counter.dataset.count);
+            const duration = 2000;
+            const start = performance.now();
+            const animate = (now) => {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              counter.textContent = Math.round(target * eased) + (target > 20 ? '+' : '+');
+              if (progress < 1) requestAnimationFrame(animate);
+            };
+            requestAnimationFrame(animate);
+          });
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.stats-strip').forEach(el => counterObserver.observe(el));
+
+    // ── PORTFOLIO FILTER ──
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          const cats = card.dataset.category || '';
+          if (filter === 'all' || cats.includes(filter)) {
+            card.style.opacity = '1';
+            card.style.transform = 'scale(1)';
+            card.style.pointerEvents = 'auto';
+            card.style.display = '';
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            card.style.pointerEvents = 'none';
+            setTimeout(() => { card.style.display = 'none'; }, 400);
+          }
+        });
+      });
+    });
+
+    // ── CONTACT FORM ──
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const success = document.getElementById('formSuccess');
+      form.style.display = 'none';
+      success.classList.add('show');
+    });
+
+    // ── SMOOTH ANCHOR SCROLL ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
